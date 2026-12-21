@@ -35,9 +35,9 @@ jobs:
         run: |
           bundle install
 
-      - name: Select Pinned Xcode Version
+      - name: Select Pinned Xcode Version (Xcode 26+)
         env:
-          PREFERRED_XCODE: "/Applications/Xcode_16.4.app"
+          PREFERRED_XCODE: "/Applications/Xcode_26.6.app"
         run: |
           echo "Available Xcode installations:"
           ls -d /Applications/Xcode*.app || true
@@ -45,12 +45,13 @@ jobs:
             echo "Selecting pinned $PREFERRED_XCODE"
             sudo xcode-select -s "$PREFERRED_XCODE/Contents/Developer"
           else
-            FALLBACK_XCODE=$(find /Applications -maxdepth 1 -name "Xcode_16*.app" | sort -V | tail -n 1)
+            FALLBACK_XCODE=$(find /Applications -maxdepth 1 \( -name "Xcode_26*.app" -o -name "Xcode_27*.app" \) | sort -V | tail -n 1)
             if [ -n "$FALLBACK_XCODE" ]; then
-              echo "Selecting fallback Xcode 16: $FALLBACK_XCODE"
+              echo "Selecting pinned Xcode 26+: $FALLBACK_XCODE"
               sudo xcode-select -s "$FALLBACK_XCODE/Contents/Developer"
             else
-              sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+              echo "ERROR: Xcode 26+ not found on runner!"
+              exit 1
             fi
           fi
           xcode-select -p
