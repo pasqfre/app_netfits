@@ -1,0 +1,355 @@
+[18:18:19]: fastlane 2.243.0 (Ruby 3.3.14, bundler)
+[18:18:19]: [33mWARNING: Support for your Ruby version (3.3.14) is going away. fastlane will soon require Ruby 3.4.0 or newer.[0m
+[18:18:20]: Sending anonymous analytics information
+[18:18:20]: Learn more at https://docs.fastlane.tools/#metrics
+[18:18:20]: No personal or sensitive data is sent.
+[18:18:20]: You can disable this by adding `opt_out_usage` at the top of your Fastfile
+[18:18:20]: [32m------------------------------[0m
+[18:18:20]: [32m--- Step: default_platform ---[0m
+[18:18:20]: [32m------------------------------[0m
+[18:18:20]: [32mDriving the lane 'ios beta' 🚀[0m
+[18:18:20]: [32m---------------------------------------[0m
+[18:18:20]: [32m--- Step: app_store_connect_api_key ---[0m
+[18:18:20]: [32m---------------------------------------[0m
+[18:18:20]: [32m-----------------------------[0m
+[18:18:20]: [32m--- Step: create_keychain ---[0m
+[18:18:20]: [32m-----------------------------[0m
+[18:18:20]: [33mFound keychain '/Users/runner/Library/Keychains/build_keychain-db' in list-keychains, adding to search list skipped[0m
+[18:18:20]: [32m--------------------------------[0m
+[18:18:20]: [32m--- Step: import_certificate ---[0m
+[18:18:20]: [32m--------------------------------[0m
+[18:18:20]: Setting key partition list... (this can take a minute if there are a lot of keys installed)
+[18:18:20]: [32m------------------------------[0m
+[18:18:20]: [32m--- Step: get_certificates ---[0m
+[18:18:20]: [32m------------------------------[0m
+
++-----------------------------------------------------------------------------+
+|                          [32mSummary for cert 2.243.0[0m                           |
++-------------------------+---------------------------------------------------+
+| api_key                 | API_KEY_REDACTED                                  |
+| keychain_path           | /Users/runner/Library/Keychains/build_keychain-db |
+| keychain_password       | KEYCHAIN_PASSWORD_REDACTED                        |
+| team_id                 | SA9P4PKNL8                                        |
+| development             | false                                             |
+| force                   | false                                             |
+| generate_apple_certs    | true                                              |
+| skip_set_partition_list | false                                             |
+| platform                | ios                                               |
++-------------------------+---------------------------------------------------+
+
+[18:18:20]: Creating authorization token for App Store Connect API
+[18:18:21]: [32mFound the certificate 8LS9J4SFR6 (Netfits Ltda.) which is installed on the local machine. Using this one.[0m
+[18:18:21]: Verifying the certificate is properly installed locally...
+[18:18:21]: [32mSuccessfully installed certificate 8LS9J4SFR6[0m
+[18:18:21]: [32mUse signing certificate '8LS9J4SFR6' from now on![0m
+[18:18:21]: [32m--------------------------------------[0m
+[18:18:21]: [32m--- Step: get_provisioning_profile ---[0m
+[18:18:21]: [32m--------------------------------------[0m
+
++-----------------------------------------------------------------------------------+
+|                             [32mSummary for sigh 2.243.0[0m                              |
++-------------------------------------+---------------------------------------------+
+| api_key                             | API_KEY_REDACTED                            |
+| app_identifier                      | br.com.netfits.app                          |
+| filename                            | AppStore_br.com.netfits.app.mobileprovision |
+| team_id                             | SA9P4PKNL8                                  |
+| adhoc                               | false                                       |
+| developer_id                        | false                                       |
+| development                         | false                                       |
+| skip_install                        | false                                       |
+| force                               | false                                       |
+| include_mac_in_profiles             | false                                       |
+| offline_profile                     | false                                       |
+| ignore_profiles_with_different_name | false                                       |
+| cert_id                             | 8LS9J4SFR6                                  |
+| skip_fetch_profiles                 | false                                       |
+| include_all_certificates            | false                                       |
+| skip_certificate_verification       | false                                       |
+| platform                            | ios                                         |
+| readonly                            | false                                       |
+| fail_on_name_taken                  | false                                       |
++-------------------------------------+---------------------------------------------+
+
+[18:18:21]: Creating authorization token for App Store Connect API
+[18:18:21]: Fetching profiles...
+[18:18:21]: Provisioning Profile 'br.com.netfits.app AppStore' is not valid, skipping this one...
+[18:18:21]: Provisioning Profile 'br.com.netfits.app AppStore 1792627929' is not valid, skipping this one...
+[18:18:21]: Provisioning Profile cert_id : 'P74HG88N28' does not match given cert_id : '8LS9J4SFR6', skipping this one...
+[18:18:21]: Verifying certificates...
+[18:18:21]: [32mFound 1 matching profile(s)[0m
+[18:18:21]: [33mDownloading provisioning profile...[0m
+[18:18:21]: [32mSuccessfully downloaded provisioning profile...[0m
+[18:18:21]: Installing provisioning profile...
+[32m/Users/runner/work/app_netfits/app_netfits/ios/App/AppStore_br.com.netfits.app.mobileprovision[0m
+[18:18:21]: Setting Provisioning Profile type to 'app-store'
+[18:18:21]: [32m-----------------------------------------[0m
+[18:18:21]: [32m--- Step: update_project_provisioning ---[0m
+[18:18:21]: [32m-----------------------------------------[0m
+[18:18:21]: You’re updating provisioning profiles directly in your project, but have you considered easier ways to do code signing?
+[18:18:21]: https://docs.fastlane.tools/codesigning/GettingStarted/
+[18:18:21]: Parsing mobile provisioning profile from 'AppStore_br.com.netfits.app.mobileprovision'
+[18:18:21]: [32mGoing to update project 'App.xcodeproj' with UUID[0m
+[18:18:21]: [32mUpdating target App...[0m
+[18:18:21]: [33mSkipping configuration Debug as it doesn't match the filter 'Release'[0m
+[18:18:21]: [32mUpdating configuration Release...[0m
+[18:18:21]: [32mSuccessfully updated project settings in 'App.xcodeproj'[0m
+[18:18:21]: [32m-----------------------[0m
+[18:18:21]: [32m--- Step: build_app ---[0m
+[18:18:21]: [32m-----------------------[0m
+[18:18:21]: [34m[1mThe export method 'app-store' is deprecated since Xcode 16, use 'app-store-connect' instead[0m
+[18:18:21]: [33mResolving Swift Package Manager dependencies...[0m
+[18:18:21]: [36m$ xcodebuild -resolvePackageDependencies -scheme App -project App.xcodeproj -configuration Release[0m
+[18:18:23]: ▸ [35mCommand line invocation:[0m
+[18:18:23]: ▸ [35m    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -resolvePackageDependencies -scheme App -project App.xcodeproj -configuration Release[0m
+[18:18:28]: ▸ [35mResolve Package Graph[0m
+[18:18:39]: ▸ [35mFetching from https://github.com/ionic-team/capacitor-swift-pm.git[0m
+[18:18:41]: ▸ [35mCreating working copy of package ‘capacitor-swift-pm’[0m
+[18:18:41]: ▸ [35mChecking out 8.5.1 of package ‘capacitor-swift-pm’[0m
+[18:18:42]: ▸ [35mResolved source packages:[0m
+[18:18:42]: ▸ [35m  CapacitorKeyboard: /Users/runner/work/app_netfits/app_netfits/node_modules/@capacitor/keyboard @ local[0m
+[18:18:42]: ▸ [35m  CapacitorBrowser: /Users/runner/work/app_netfits/app_netfits/node_modules/@capacitor/browser @ local[0m
+[18:18:42]: ▸ [35m  CapApp-SPM: /Users/runner/work/app_netfits/app_netfits/ios/App/CapApp-SPM @ local[0m
+[18:18:42]: ▸ [35m  AparajitaCapacitorBiometricAuth: /Users/runner/work/app_netfits/app_netfits/node_modules/@aparajita/capacitor-biometric-auth @ local[0m
+[18:18:42]: ▸ [35m  CapacitorApp: /Users/runner/work/app_netfits/app_netfits/node_modules/@capacitor/app @ local[0m
+[18:18:42]: ▸ [35m  capacitor-swift-pm: https://github.com/ionic-team/capacitor-swift-pm.git @ 8.5.1[0m
+[18:18:42]: ▸ [35m2026-12-21 18:18:42.453 xcodebuild[9348:19936] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.[0m
+[18:18:42]: ▸ [35mresolved source packages: CapacitorKeyboard, CapacitorBrowser, CapApp-SPM, AparajitaCapacitorBiometricAuth, CapacitorApp, capacitor-swift-pm[0m
+[18:18:42]: [36m$ xcodebuild -showBuildSettings -scheme App -project App.xcodeproj -configuration Release 2>&1[0m
+[18:18:45]: [33mCommand timed out after 3 seconds on try 1 of 4, trying again with a 6 second timeout...[0m
+[18:18:48]: Detected provisioning profile mapping: {:"br.com.netfits.app"=>"br.com.netfits.app AppStore 1792628558"}
+
++--------------------------------------------------------------------------------------------------------------------+
+|                                              [32mSummary for gym 2.243.0[0m                                               |
++--------------------------------------------------------+-----------------------------------------------------------+
+| project                                                | App.xcodeproj                                             |
+| scheme                                                 | App                                                       |
+| configuration                                          | Release                                                   |
+| export_method                                          | app-store                                                 |
+| output_directory                                       | ./build                                                   |
+| output_name                                            | Netfits                                                   |
+| clean                                                  | true                                                      |
+| export_options.signingStyle                            | manual                                                    |
+| export_options.provisioningProfiles.br.com.netfits.app | br.com.netfits.app AppStore 1792628558                    |
+| silent                                                 | false                                                     |
+| skip_package_ipa                                       | false                                                     |
+| skip_package_pkg                                       | false                                                     |
+| build_path                                             | /Users/runner/Library/Developer/Xcode/Archives/2026-12-21 |
+| result_bundle                                          | false                                                     |
+| buildlog_path                                          | ~/Library/Logs/gym                                        |
+| destination                                            | generic/platform=iOS                                      |
+| xcodebuild_formatter                                   | xcbeautify                                                |
+| build_timing_summary                                   | false                                                     |
+| skip_profile_detection                                 | false                                                     |
+| xcodebuild_command                                     | xcodebuild                                                |
+| skip_package_dependencies_resolution                   | false                                                     |
+| disallow_xcodebuild_settings_lookup                    | false                                                     |
+| disable_package_automatic_updates                      | false                                                     |
+| skip_package_repository_fetches                        | false                                                     |
+| use_system_scm                                         | false                                                     |
+| generate_appstore_info                                 | false                                                     |
+| xcode_path                                             | /Applications/Xcode_26.6.app                              |
++--------------------------------------------------------+-----------------------------------------------------------+
+
+[18:18:48]: [36m$ set -o pipefail && xcodebuild -scheme App -project App.xcodeproj -configuration Release -destination generic/platform\=iOS -archivePath /Users/runner/Library/Developer/Xcode/Archives/2026-12-21/Netfits\ 2026-12-21\ 18.18.48.xcarchive clean archive | tee /Users/runner/Library/Logs/gym/App-App.log | xcbeautify[0m
+[18:18:48]: ▸ [35m----- xcbeautify -----[0m
+[18:18:48]: ▸ [35mVersion: 3.2.1[0m
+[18:18:48]: ▸ [35m----------------------[0m
+[18:18:49]: ▸ [35m[36;1mResolving Package Graph[0m
+[18:18:49]: ▸ [35m[32;1mResolved source packages[0m
+[18:18:49]: ▸ [35m[36;1mcapacitor-swift-pm[0m - [1mhttps://github.com/ionic-team/capacitor-swift-pm.git[0m @ [32m8.5.1[0m
+[18:18:49]: ▸ [35m2026-12-21 18:18:49.406 xcodebuild[9913:22340] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.[0m
+[18:18:50]: ▸ [35m[32;1mClean Succeeded[0m
+[18:18:50]: ▸ [35m[36;1mnote: [0mBuilding targets in dependency order[0m
+[18:18:50]: ▸ [35m[36;1mnote: [0mTarget dependency graph (13 targets)[0m
+[18:18:57]: ▸ [35m[[36mKeyboardPlugin[0m] [1mWrite Auxiliary File[0m e6072d4f65d7061329687fe24e3d63a7-common-args.resp[0m
+[18:18:57]: ▸ [35m[[36mKeyboardPlugin[0m] [1mWrite Auxiliary File[0m KeyboardPlugin.LinkFileList[0m
+[18:18:57]: ▸ [35m[[36mKeyboardPlugin[0m] [1mWrite Auxiliary File[0m KeyboardPlugin.modulemap[0m
+[18:18:57]: ▸ [35m[[36mKeyboardPlugin[0m] [1mWrite Auxiliary File[0m KeyboardPlugin.DependencyStaticMetadataFileList[0m
+[18:18:57]: ▸ [35m[[36mKeyboardPlugin[0m] [1mWrite Auxiliary File[0m KeyboardPlugin.DependencyMetadataFileList[0m
+[18:18:57]: ▸ [35m[[36mKeyboardPlugin[0m] [1mCopy[0m KeyboardPlugin.modulemap -> KeyboardPlugin.modulemap[0m
+[18:18:57]: ▸ [35m[[36mCapApp-SPM[0m] [1mWrite Auxiliary File[0m CapApp-SPM_const_extract_protocols.json[0m
+[18:18:57]: ▸ [35m[[36mCapApp-SPM[0m] [1mWrite Auxiliary File[0m CapApp-SPM.SwiftFileList[0m
+[18:18:57]: ▸ [35m[[36mCapApp-SPM[0m] [1mWrite Auxiliary File[0m CapApp-SPM.SwiftConstValuesFileList[0m
+[18:18:57]: ▸ [35m[[36mCapApp-SPM[0m] [1mWrite Auxiliary File[0m CapApp-SPM.LinkFileList[0m
+[18:18:57]: ▸ [35m[[36mCapApp-SPM[0m] [1mWrite Auxiliary File[0m CapApp-SPM-OutputFileMap.json[0m
+[18:18:57]: ▸ [35m[[36mCapApp-SPM[0m] [1mWrite Auxiliary File[0m CapApp-SPM.modulemap[0m
+[18:18:57]: ▸ [35m[[36mCapApp-SPM[0m] [1mWrite Auxiliary File[0m CapApp-SPM.DependencyStaticMetadataFileList[0m
+[18:18:57]: ▸ [35m[[36mCapApp-SPM[0m] [1mWrite Auxiliary File[0m CapApp-SPM.DependencyMetadataFileList[0m
+[18:18:57]: ▸ [35m[[36mCapApp-SPM[0m] [1mCopy[0m CapApp-SPM.modulemap -> CapApp-SPM.modulemap[0m
+[18:18:57]: ▸ [35m[[36mBrowserPlugin[0m] [1mWrite Auxiliary File[0m BrowserPlugin_const_extract_protocols.json[0m
+[18:18:57]: ▸ [35m[[36mBrowserPlugin[0m] [1mWrite Auxiliary File[0m BrowserPlugin.SwiftFileList[0m
+[18:18:57]: ▸ [35m[[36mBrowserPlugin[0m] [1mWrite Auxiliary File[0m BrowserPlugin.SwiftConstValuesFileList[0m
+[18:18:57]: ▸ [35m[[36mBrowserPlugin[0m] [1mWrite Auxiliary File[0m BrowserPlugin.LinkFileList[0m
+[18:18:57]: ▸ [35m[[36mBrowserPlugin[0m] [1mWrite Auxiliary File[0m BrowserPlugin-OutputFileMap.json[0m
+[18:18:57]: ▸ [35m[[36mBrowserPlugin[0m] [1mWrite Auxiliary File[0m BrowserPlugin.modulemap[0m
+[18:18:57]: ▸ [35m[[36mBrowserPlugin[0m] [1mWrite Auxiliary File[0m BrowserPlugin.DependencyStaticMetadataFileList[0m
+[18:18:57]: ▸ [35m[[36mBrowserPlugin[0m] [1mWrite Auxiliary File[0m BrowserPlugin.DependencyMetadataFileList[0m
+[18:18:57]: ▸ [35m[[36mBrowserPlugin[0m] [1mCopy[0m BrowserPlugin.modulemap -> BrowserPlugin.modulemap[0m
+[18:18:57]: ▸ [35m[[36mAppPlugin[0m] [1mWrite Auxiliary File[0m AppPlugin_const_extract_protocols.json[0m
+[18:18:57]: ▸ [35m[[36mAppPlugin[0m] [1mWrite Auxiliary File[0m AppPlugin.SwiftFileList[0m
+[18:18:57]: ▸ [35m[[36mAppPlugin[0m] [1mWrite Auxiliary File[0m AppPlugin.SwiftConstValuesFileList[0m
+[18:18:57]: ▸ [35m[[36mAppPlugin[0m] [1mWrite Auxiliary File[0m AppPlugin.LinkFileList[0m
+[18:18:57]: ▸ [35m[[36mAppPlugin[0m] [1mWrite Auxiliary File[0m AppPlugin-OutputFileMap.json[0m
+[18:18:57]: ▸ [35m[[36mAppPlugin[0m] [1mWrite Auxiliary File[0m AppPlugin.modulemap[0m
+[18:18:57]: ▸ [35m[[36mAppPlugin[0m] [1mWrite Auxiliary File[0m AppPlugin.DependencyStaticMetadataFileList[0m
+[18:18:57]: ▸ [35m[[36mAppPlugin[0m] [1mWrite Auxiliary File[0m AppPlugin.DependencyMetadataFileList[0m
+[18:18:57]: ▸ [35m[[36mAppPlugin[0m] [1mCopy[0m AppPlugin.modulemap -> AppPlugin.modulemap[0m
+[18:18:57]: ▸ [35m[[36mApp[0m] [1mWrite Auxiliary File[0m App_const_extract_protocols.json[0m
+[18:18:57]: ▸ [35m[[36mApp[0m] [1mWrite Auxiliary File[0m App.SwiftFileList[0m
+[18:18:57]: ▸ [35m[[36mApp[0m] [1mWrite Auxiliary File[0m App.SwiftConstValuesFileList[0m
+[18:18:57]: ▸ [35m[[36mApp[0m] [1mWrite Auxiliary File[0m App.LinkFileList[0m
+[18:18:57]: ▸ [35m[[36mApp[0m] [1mWrite Auxiliary File[0m App-OutputFileMap.json[0m
+[18:18:57]: ▸ [35m[[36mApp[0m] [1mWrite Auxiliary File[0m Entitlements.plist[0m
+[18:18:57]: ▸ [35m[[36mApp[0m] [1mWrite Auxiliary File[0m App.hmap[0m
+[18:18:57]: ▸ [35m[[36mApp[0m] [1mWrite Auxiliary File[0m App.DependencyStaticMetadataFileList[0m
+[18:18:57]: ▸ [35m[[36mApp[0m] [1mWrite Auxiliary File[0m App.DependencyMetadataFileList[0m
+[18:18:57]: ▸ [35m[[36mApp[0m] [1mWrite Auxiliary File[0m App-project-headers.hmap[0m
+[18:18:57]: ▸ [35m[[36mApp[0m] [1mWrite Auxiliary File[0m App-own-target-headers.hmap[0m
+[18:18:57]: ▸ [35m[[36mApp[0m] [1mWrite Auxiliary File[0m App-generated-files.hmap[0m
+[18:18:57]: ▸ [35m[[36mApp[0m] [1mWrite Auxiliary File[0m App-all-target-headers.hmap[0m
+[18:18:57]: ▸ [35m[[36mApp[0m] [1mWrite Auxiliary File[0m App-all-non-framework-target-headers.hmap[0m
+[18:18:57]: ▸ [35m[[36mAparajitaCapacitorBiometricAuth[0m] [1mWrite Auxiliary File[0m AparajitaCapacitorBiometricAuth_const_extract_protocols.json[0m
+[18:18:57]: ▸ [35m[[36mAparajitaCapacitorBiometricAuth[0m] [1mWrite Auxiliary File[0m AparajitaCapacitorBiometricAuth.SwiftFileList[0m
+[18:18:57]: ▸ [35m[[36mAparajitaCapacitorBiometricAuth[0m] [1mWrite Auxiliary File[0m AparajitaCapacitorBiometricAuth.SwiftConstValuesFileList[0m
+[18:18:57]: ▸ [35m[[36mAparajitaCapacitorBiometricAuth[0m] [1mWrite Auxiliary File[0m AparajitaCapacitorBiometricAuth.LinkFileList[0m
+[18:18:57]: ▸ [35m[[36mAparajitaCapacitorBiometricAuth[0m] [1mWrite Auxiliary File[0m AparajitaCapacitorBiometricAuth-OutputFileMap.json[0m
+[18:18:57]: ▸ [35m[[36mAparajitaCapacitorBiometricAuth[0m] [1mWrite Auxiliary File[0m AparajitaCapacitorBiometricAuth.modulemap[0m
+[18:18:57]: ▸ [35m[[36mAparajitaCapacitorBiometricAuth[0m] [1mWrite Auxiliary File[0m AparajitaCapacitorBiometricAuth.DependencyStaticMetadataFileList[0m
+[18:18:57]: ▸ [35m[[36mAparajitaCapacitorBiometricAuth[0m] [1mWrite Auxiliary File[0m AparajitaCapacitorBiometricAuth.DependencyMetadataFileList[0m
+[18:18:57]: ▸ [35m[[36mAparajitaCapacitorBiometricAuth[0m] [1mCopy[0m AparajitaCapacitorBiometricAuth.modulemap -> AparajitaCapacitorBiometricAuth.modulemap[0m
+[18:19:05]: ▸ [35m[[36mKeyboardPlugin[0m] [1mCompiling[0m KeyboardPlugin.m[0m
+[18:19:05]: ▸ [35m[[36mKeyboardPlugin[0m] [1mCompiling[0m Keyboard.m[0m
+[18:19:05]: ▸ [35m[[36mKeyboardPlugin[0m] [1mLinking[0m KeyboardPlugin.o[0m
+[18:19:05]: ▸ [35m[[36mKeyboardPlugin[0m] [1mRegisterExecutionPolicyException[0m KeyboardPlugin.o[0m
+[18:19:07]: ▸ [35m[[36mAparajitaCapacitorBiometricAuth[0m] [1mCompiling[0m BiometricAuthNative.swift[0m
+[18:19:07]: ▸ [35m[[36mAppPlugin[0m] [1mCompiling[0m AppPlugin.swift[0m
+[18:19:07]: ▸ [35m[[36mBrowserPlugin[0m] [1mCopy[0m arm64-apple-ios.swiftmodule -> BrowserPlugin.swiftmodule[0m
+[18:19:07]: ▸ [35m[[36mBrowserPlugin[0m] [1mCopy[0m arm64-apple-ios.swiftdoc -> BrowserPlugin.swiftdoc[0m
+[18:19:07]: ▸ [35m[[36mBrowserPlugin[0m] [1mCopy[0m arm64-apple-ios.abi.json -> BrowserPlugin.abi.json[0m
+[18:19:07]: ▸ [35m[[36mBrowserPlugin[0m] [1mLinking[0m BrowserPlugin.o[0m
+[18:19:07]: ▸ [35m[[36mBrowserPlugin[0m] [1mExtract App Intents Metadata[0m
+[18:19:07]: ▸ [35m[[36mBrowserPlugin[0m] [1mRegisterExecutionPolicyException[0m BrowserPlugin.o[0m
+[18:19:07]: ▸ [35m[[36mAparajitaCapacitorBiometricAuth[0m] [1mCopy[0m arm64-apple-ios.swiftmodule -> AparajitaCapacitorBiometricAuth.swiftmodule[0m
+[18:19:07]: ▸ [35m[[36mAparajitaCapacitorBiometricAuth[0m] [1mCopy[0m arm64-apple-ios.swiftdoc -> AparajitaCapacitorBiometricAuth.swiftdoc[0m
+[18:19:07]: ▸ [35m[[36mAparajitaCapacitorBiometricAuth[0m] [1mCopy[0m arm64-apple-ios.abi.json -> AparajitaCapacitorBiometricAuth.abi.json[0m
+[18:19:07]: ▸ [35m[[36mAparajitaCapacitorBiometricAuth[0m] [1mLinking[0m AparajitaCapacitorBiometricAuth.o[0m
+[18:19:07]: ▸ [35m[[36mAparajitaCapacitorBiometricAuth[0m] [1mExtract App Intents Metadata[0m
+[18:19:07]: ▸ [35m[[36mAppPlugin[0m] [1mCopy[0m arm64-apple-ios.swiftmodule -> AppPlugin.swiftmodule[0m
+[18:19:07]: ▸ [35m[[36mAppPlugin[0m] [1mCopy[0m arm64-apple-ios.swiftdoc -> AppPlugin.swiftdoc[0m
+[18:19:07]: ▸ [35m[[36mAppPlugin[0m] [1mCopy[0m arm64-apple-ios.abi.json -> AppPlugin.abi.json[0m
+[18:19:07]: ▸ [35m[[36mAppPlugin[0m] [1mLinking[0m AppPlugin.o[0m
+[18:19:07]: ▸ [35m[[36mAparajitaCapacitorBiometricAuth[0m] [1mRegisterExecutionPolicyException[0m AparajitaCapacitorBiometricAuth.o[0m
+[18:19:07]: ▸ [35m[[36mAppPlugin[0m] [1mExtract App Intents Metadata[0m
+[18:19:08]: ▸ [35m[[36mCapApp-SPM[0m] [1mCompiling[0m CapApp-SPM.swift[0m
+[18:19:08]: ▸ [35m[[36mAppPlugin[0m] [1mRegisterExecutionPolicyException[0m AppPlugin.o[0m
+[18:19:08]: ▸ [35m[[36mCapApp-SPM[0m] [1mCopy[0m arm64-apple-ios.swiftmodule -> CapApp_SPM.swiftmodule[0m
+[18:19:08]: ▸ [35m[[36mCapApp-SPM[0m] [1mCopy[0m arm64-apple-ios.swiftdoc -> CapApp_SPM.swiftdoc[0m
+[18:19:08]: ▸ [35m[[36mCapApp-SPM[0m] [1mCopy[0m arm64-apple-ios.abi.json -> CapApp_SPM.abi.json[0m
+[18:19:08]: ▸ [35m[[36mCapApp-SPM[0m] [1mLinking[0m CapApp-SPM.o[0m
+[18:19:08]: ▸ [35m[[36mApp[0m] [1mGenerate Asset Symbols[0m Assets.xcassets[0m
+[18:19:23]: ▸ [35m[[36mCapApp-SPM[0m] [1mExtract App Intents Metadata[0m
+[18:19:23]: ▸ [35m[[36mCapApp-SPM[0m] [1mRegisterExecutionPolicyException[0m CapApp-SPM.o[0m
+[18:19:23]: ▸ [35m[[36mApp[0m] [1mCopying[0m public[0m
+[18:19:23]: ▸ [35m[[36mApp[0m] [1mCopying[0m config.xml[0m
+[18:19:23]: ▸ [35m[[36mApp[0m] [1mCopying[0m capacitor.config.json[0m
+[18:19:23]: ▸ [35m[[36mApp[0m] [1mCopying[0m PrivacyInfo.xcprivacy[0m
+[18:19:23]: ▸ [35m[[36mApp[0m] [1mCopy[0m Cordova.framework -> Cordova.framework[0m
+[18:19:23]: ▸ [35m[[36mApp[0m] [1mCopy[0m Capacitor.framework -> Capacitor.framework[0m
+[18:19:23]: ▸ [35m[[36mApp[0m] [1mCompiling[0m Main.storyboard[0m
+[18:19:23]: ▸ [35m[[36mApp[0m] [1mCompiling[0m LaunchScreen.storyboard[0m
+[18:19:23]: ▸ [35m[1mSigning[0m Cordova.framework (in target 'App' from project 'App')[0m
+[18:19:23]: ▸ [35m[1mSigning[0m Capacitor.framework (in target 'App' from project 'App')[0m
+[18:19:23]: ▸ [35m[36;1mnote: [0mEmplaced /Users/runner/Library/Developer/Xcode/DerivedData/App-dzzpjanmgbaheyeimshribvhxozr/Build/Intermediates.noindex/ArchiveIntermediates/App/InstallationBuildProductsLocation/Applications/App.app/AppIcon76x76@2x~ipad.png (in target 'App' from project 'App')[0m
+[18:19:23]: ▸ [35m[36;1mnote: [0mEmplaced /Users/runner/Library/Developer/Xcode/DerivedData/App-dzzpjanmgbaheyeimshribvhxozr/Build/Intermediates.noindex/ArchiveIntermediates/App/InstallationBuildProductsLocation/Applications/App.app/AppIcon60x60@2x.png (in target 'App' from project 'App')[0m
+[18:19:23]: ▸ [35m[36;1mnote: [0mEmplaced /Users/runner/Library/Developer/Xcode/DerivedData/App-dzzpjanmgbaheyeimshribvhxozr/Build/Intermediates.noindex/ArchiveIntermediates/App/InstallationBuildProductsLocation/Applications/App.app/Assets.car (in target 'App' from project 'App')[0m
+[18:19:23]: ▸ [35m[[36mApp[0m] [1mProcessing[0m Info.plist[0m
+[18:19:24]: ▸ [35m[[36mApp[0m] [1mCopy[0m arm64-apple-ios.swiftdoc -> App.swiftdoc[0m
+[18:19:24]: ▸ [35m[[36mApp[0m] [1mCopy[0m arm64-apple-ios.swiftmodule -> App.swiftmodule[0m
+[18:19:24]: ▸ [35m[[36mApp[0m] [1mCopy[0m arm64-apple-ios.abi.json -> App.abi.json[0m
+[18:19:24]: ▸ [35m[[36mApp[0m] [1mLinking[0m App[0m
+[18:19:24]: ▸ [35m[[36mApp[0m] [1mExtract App Intents Metadata[0m
+[18:19:24]: ▸ [35m[[36mApp[0m] [1mGenerating[0m App.app.dSYM[0m
+[18:19:25]: ▸ [35m[1mSigning[0m App.app (in target 'App' from project 'App')[0m
+[18:19:25]: ▸ [35m[[36mApp[0m] [1mRegisterExecutionPolicyException[0m App.app[0m
+[18:19:25]: ▸ [35m[[36mApp[0m] [1mValidate[0m App.app[0m
+[18:19:25]: ▸ [35m[[36mApp[0m] [1mTouching[0m App.app[0m
+[18:19:26]: ▸ [35m[32;1mArchive Succeeded[0m
+[18:19:26]: [33mGenerated plist file with the following values:[0m
+[18:19:26]: ▸ [35m-----------------------------------------[0m
+[18:19:26]: ▸ [35m{[0m
+[18:19:26]: ▸ [35m  "signingStyle": "manual",[0m
+[18:19:26]: ▸ [35m  "provisioningProfiles": {[0m
+[18:19:26]: ▸ [35m    "br.com.netfits.app": "br.com.netfits.app AppStore 1792628558"[0m
+[18:19:26]: ▸ [35m  },[0m
+[18:19:26]: ▸ [35m  "method": "app-store"[0m
+[18:19:26]: ▸ [35m}[0m
+[18:19:26]: ▸ [35m-----------------------------------------[0m
+[18:19:26]: [36m$ /usr/bin/xcrun /Users/runner/hostedtoolcache/Ruby/3.3.14/arm64/lib/ruby/gems/3.3.0/gems/fastlane-2.243.0/gym/lib/assets/wrap_xcodebuild/xcbuild-safe.sh -exportArchive -exportOptionsPlist /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/gym_config20261221-9216-4826ld.plist -archivePath /Users/runner/Library/Developer/Xcode/Archives/2026-12-21/Netfits\ 2026-12-21\ 18.18.48.xcarchive -exportPath /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/gym_output20261221-9216-s99cl0 [0m
+[18:19:30]: Compressing 3 dSYM(s)
+[18:19:30]: [36m$ cd /Users/runner/Library/Developer/Xcode/Archives/2026-12-21/Netfits\ 2026-12-21\ 18.18.48.xcarchive/dSYMs && zip -r /Users/runner/work/app_netfits/app_netfits/ios/App/build/Netfits.app.dSYM.zip *.dSYM[0m
+[18:19:30]: ▸ [35m  adding: App.app.dSYM/ (stored 0%)[0m
+[18:19:30]: ▸ [35m  adding: App.app.dSYM/Contents/ (stored 0%)[0m
+[18:19:30]: ▸ [35m  adding: App.app.dSYM/Contents/Resources/ (stored 0%)[0m
+[18:19:30]: ▸ [35m  adding: App.app.dSYM/Contents/Resources/Relocations/ (stored 0%)[0m
+[18:19:30]: ▸ [35m  adding: App.app.dSYM/Contents/Resources/Relocations/aarch64/ (stored 0%)[0m
+[18:19:30]: ▸ [35m  adding: App.app.dSYM/Contents/Resources/Relocations/aarch64/App.yml (deflated 85%)[0m
+[18:19:30]: ▸ [35m  adding: App.app.dSYM/Contents/Resources/DWARF/ (stored 0%)[0m
+[18:19:30]: ▸ [35m  adding: App.app.dSYM/Contents/Resources/DWARF/App (deflated 57%)[0m
+[18:19:30]: ▸ [35m  adding: App.app.dSYM/Contents/Resources/Swift/ (stored 0%)[0m
+[18:19:30]: ▸ [35m  adding: App.app.dSYM/Contents/Resources/Swift/aarch64/ (stored 0%)[0m
+[18:19:30]: ▸ [35m  adding: App.app.dSYM/Contents/Resources/Swift/aarch64/Capacitor.swiftinterface (deflated 85%)[0m
+[18:19:30]: ▸ [35m  adding: App.app.dSYM/Contents/Info.plist (deflated 52%)[0m
+[18:19:30]: ▸ [35m  adding: Capacitor.framework.dSYM/ (stored 0%)[0m
+[18:19:30]: ▸ [35m  adding: Capacitor.framework.dSYM/Contents/ (stored 0%)[0m
+[18:19:30]: ▸ [35m  adding: Capacitor.framework.dSYM/Contents/Resources/ (stored 0%)[0m
+[18:19:30]: ▸ [35m  adding: Capacitor.framework.dSYM/Contents/Resources/Relocations/ (stored 0%)[0m
+[18:19:30]: ▸ [35m  adding: Capacitor.framework.dSYM/Contents/Resources/Relocations/aarch64/ (stored 0%)[0m
+[18:19:30]: ▸ [35m  adding: Capacitor.framework.dSYM/Contents/Resources/Relocations/aarch64/Capacitor.yml (deflated 86%)[0m
+[18:19:30]: ▸ [35m  adding: Capacitor.framework.dSYM/Contents/Resources/DWARF/ (stored 0%)[0m
+[18:19:31]: ▸ [35m  adding: Capacitor.framework.dSYM/Contents/Resources/DWARF/Capacitor (deflated 63%)[0m
+[18:19:31]: ▸ [35m  adding: Capacitor.framework.dSYM/Contents/Info.plist (deflated 52%)[0m
+[18:19:31]: ▸ [35m  adding: Cordova.framework.dSYM/ (stored 0%)[0m
+[18:19:31]: ▸ [35m  adding: Cordova.framework.dSYM/Contents/ (stored 0%)[0m
+[18:19:31]: ▸ [35m  adding: Cordova.framework.dSYM/Contents/Resources/ (stored 0%)[0m
+[18:19:31]: ▸ [35m  adding: Cordova.framework.dSYM/Contents/Resources/Relocations/ (stored 0%)[0m
+[18:19:31]: ▸ [35m  adding: Cordova.framework.dSYM/Contents/Resources/Relocations/aarch64/ (stored 0%)[0m
+[18:19:31]: ▸ [35m  adding: Cordova.framework.dSYM/Contents/Resources/Relocations/aarch64/Cordova.yml (deflated 85%)[0m
+[18:19:31]: ▸ [35m  adding: Cordova.framework.dSYM/Contents/Resources/DWARF/ (stored 0%)[0m
+[18:19:31]: ▸ [35m  adding: Cordova.framework.dSYM/Contents/Resources/DWARF/Cordova (deflated 60%)[0m
+[18:19:31]: ▸ [35m  adding: Cordova.framework.dSYM/Contents/Info.plist (deflated 52%)[0m
+
+[18:19:31]: [32mSuccessfully exported and compressed dSYM file:[0m
+[18:19:31]: /Users/runner/work/app_netfits/app_netfits/ios/App/build/Netfits.app.dSYM.zip
+[18:19:31]: [32mSuccessfully exported and signed the ipa file:[0m
+[18:19:31]: /Users/runner/work/app_netfits/app_netfits/ios/App/build/Netfits.ipa
+[18:19:31]: [32m----------------------------------[0m
+[18:19:31]: [32m--- Step: upload_to_testflight ---[0m
+[18:19:31]: [32m----------------------------------[0m
+[18:19:31]: Creating authorization token for App Store Connect API
+[18:19:31]: [32mReady to upload new build to TestFlight (App: 6825550257)...[0m
+[18:19:31]: Going to upload updated app to App Store Connect
+[18:19:31]: [32mThis might take a few minutes. Please don't interrupt the script.[0m
+[18:20:49]: [32m--------------------------------------------------------------------[0m
+[18:20:49]: [32mSuccessfully uploaded package to App Store Connect. It might take a few minutes until it's visible online.[0m
+[18:20:49]: [32m--------------------------------------------------------------------[0m
+[18:20:49]: [32mSuccessfully uploaded the new binary to App Store Connect[0m
+[18:20:49]: [33m`skip_waiting_for_build_processing` used and no `changelog` supplied - skipping waiting for build processing[0m
+
++--------------------------------------------------+
+|                 [32mfastlane summary[0m                 |
++------+-----------------------------+-------------+
+| Step | Action                      | Time (in s) |
++------+-----------------------------+-------------+
+| 1    | default_platform            | 0           |
+| 2    | app_store_connect_api_key   | 0           |
+| 3    | create_keychain             | 0           |
+| 4    | import_certificate          | 0           |
+| 5    | get_certificates            | 0           |
+| 6    | get_provisioning_profile    | 0           |
+| 7    | update_project_provisioning | 0           |
+| 8    | build_app                   | 69          |
+| 9    | upload_to_testflight        | 78          |
++------+-----------------------------+-------------+
+
+[18:20:49]: [32mfastlane.tools finished successfully 🎉[0m
+[18:20:49]: [33mWARNING: Support for your Ruby version (3.3.14) is going away. fastlane will soon require Ruby 3.4.0 or newer.[0m
