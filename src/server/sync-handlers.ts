@@ -592,6 +592,52 @@ export async function handleSyncRoutes(
 
     const sanitizedUsers = serverState.users.map((u) => sanitizeUserForClient(u));
 
+    // Isolamento de escopo por usuário (usado pelo app mobile: trafega apenas o usuário autenticado, sem PII de terceiros)
+    const scopeUserId = url.searchParams.get("userId")?.trim();
+    const isSelfScope = url.searchParams.get("scope") === "self" && Boolean(scopeUserId);
+
+    if (isSelfScope && scopeUserId) {
+      const targetUser = sanitizedUsers.find(
+        (u: any) =>
+          u &&
+          (u.id === scopeUserId ||
+            (u.email && u.email.toLowerCase() === scopeUserId.toLowerCase()))
+      );
+      const resolvedId = (targetUser as any)?.id || scopeUserId;
+      const scopedUsers = targetUser ? [targetUser] : [];
+      const scopedTxs = serverState.transactions.filter(
+        (t: any) => t && (t.userId === resolvedId || t.userId === scopeUserId)
+      );
+      const scopedOrders = sanitizedOrders.filter(
+        (o: any) =>
+          o &&
+          (o.customer?.ref === resolvedId ||
+            o.customer?.ref === scopeUserId ||
+            o.metadata?.userId === resolvedId)
+      );
+      const scopedQuizzes = serverQuizCompletions.filter((q: any) => q?.userId === resolvedId);
+      const scopedBadges = serverUserBadges.filter((b: any) => b?.userId === resolvedId);
+      const scopedReceipts = serverReadReceipts.filter((r: any) => r?.userId === resolvedId);
+
+      return new Response(
+        JSON.stringify({
+          success: true,
+          scope: "self",
+          count: scopedUsers.length,
+          users: scopedUsers,
+          transactions: scopedTxs,
+          transactionsCount: scopedTxs.length,
+          orders: scopedOrders,
+          ordersCount: scopedOrders.length,
+          quizCompletions: scopedQuizzes,
+          userBadges: scopedBadges,
+          readReceipts: scopedReceipts,
+          updatedAt: serverState.lastSyncTimestamp,
+        }),
+        { status: 200, headers: corsHeaders }
+      );
+    }
+
     return new Response(
       JSON.stringify({
         success: true,

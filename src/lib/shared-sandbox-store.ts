@@ -405,8 +405,20 @@ class HomologationSandboxStore {
         this.state.orders = fresh.orders;
       }
 
-      // 2. Busca do servidor de sincronização global /api/users-sync
-      const res = await fetch("/api/users-sync", { cache: "no-store" });
+      // 2. Busca do servidor de sincronização /api/users-sync
+      // No app mobile empacotado, trafega exclusivamente os dados do próprio usuário autenticado (scope=self)
+      const isMobileIsolated =
+        import.meta.env.VITE_MOBILE_BUILD === "true" ||
+        (window as any).__NETFITS_MOBILE_SPA__ === true;
+      const activeDeviceId = localStorage.getItem(DEVICE_SESSION_KEY) || this.state.activeUserId;
+      if (isMobileIsolated && (!activeDeviceId || activeDeviceId === "usr_visitante")) {
+        return this.state.users;
+      }
+      const syncUrl =
+        isMobileIsolated && activeDeviceId
+          ? `/api/users-sync?userId=${encodeURIComponent(activeDeviceId)}&scope=self`
+          : "/api/users-sync";
+      const res = await fetch(syncUrl, { cache: "no-store" });
       if (res.ok) {
         const json = await res.json();
         const serverUsers: SandboxUser[] = json?.users || [];
